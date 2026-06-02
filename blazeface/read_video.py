@@ -32,6 +32,7 @@ class VideoReader:
                 you probably want to set it only on the first video 
         """
         assert num_frames > 0
+        
 
         capture = cv2.VideoCapture(path)
         frame_count = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))

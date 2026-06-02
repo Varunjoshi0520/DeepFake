@@ -4,10 +4,7 @@ from api import process_image, process_video
 import os
 from datetime import datetime
 
-# 1. Page Configuration
 st.set_page_config(page_title="AI Deepfake Shield", page_icon="🛡️", layout="wide")
-
-# 2. Professional Glassmorphism & Gradient Styling
 st.markdown("""
     <style>
     /* Global Background and Text */
@@ -62,15 +59,11 @@ st.markdown("""
     .result { font-weight: bold; }
     </style>
     """, unsafe_allow_html=True)
-
-# --- INTERNAL SETTINGS ---
 model_type = "EfficientNetAutoAttB4"
 dataset_type = "DFDC"
 threshold_val = 0.10
 frame_count = 50 
-# -------------------------
 
-# Header Section
 st.markdown("<h1 class='header-text' style='font-size: 3.5rem;'>🛡️ Deepfake Analysis System</h1>", unsafe_allow_html=True)
 
 st.markdown("""
@@ -83,7 +76,6 @@ st.markdown("""
 st.write("<br>", unsafe_allow_html=True)
 st.divider()
 
-# Main Interaction Area
 col1, col2 = st.columns([1, 1], gap="large")
 
 with col1:
@@ -119,7 +111,6 @@ with col2:
                         f.write(uploaded_file.read())
                     result, pred = process_video(video_path, model=model_type, dataset=dataset_type, threshold=threshold_val, frames=frame_count)
 
-            # --- YOUR ORIGINAL OUTPUT TEMPLATE (Placed in a Glass Container) ---
             st.markdown(
                 f'''
                 <style>
@@ -144,7 +135,6 @@ with col2:
 
 st.markdown("<br><br>", unsafe_allow_html=True)
 
-# Impressive Overview Section
 st.markdown("### 🛠️ System Overview")
 f1, f2, f3 = st.columns(3)
 with f1:
@@ -163,7 +153,6 @@ with f3:
         <p style='color: #8b949e; font-size: 0.95rem;'>Uses deep learning to focus on key facial landmarks, ensuring integrity of the eyes, mouth, and facial contours.</p>
     </div>""", unsafe_allow_html=True)
 
-# Footer with Copyright
 st.markdown("<br><br>", unsafe_allow_html=True)
 st.divider()
 
